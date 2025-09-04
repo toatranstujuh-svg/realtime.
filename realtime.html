@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Jam Digital - Fullscreen</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #1e1e1e;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #jam-digital {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .kotak-jam {
+      width: 200px;
+      height: 200px;
+      background-color: #2e8bcb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .kotak-jam p {
+      color: #ffffff;
+      font-size: 100px;
+      margin: 0;
+    }
+
+    #hours { background-color: #6B9AB8; }
+    #minute { background-color: #A5B1CB; }
+    #second { background-color: #FF618A; }
+  </style>
+</head>
+
+<body onload="waktu()">
+  <div id="jam-digital">
+    <div class="kotak-jam" id="hours"><p id="jam">00</p></div>
+    <div class="kotak-jam" id="minute"><p id="menit">00</p></div>
+    <div class="kotak-jam" id="second"><p id="detik">00</p></div>
+  </div>
+
+  <script>
+    function waktu() {
+      const now = new Date();
+      let jam = now.getHours();
+      let menit = now.getMinutes();
+      let detik = now.getSeconds();
+
+      // Tambahkan nol di depan jika < 10
+      jam = jam < 10 ? "0" + jam : jam;
+      menit = menit < 10 ? "0" + menit : menit;
+      detik = detik < 10 ? "0" + detik : detik;
+
+      document.getElementById("jam").innerText = jam;
+      document.getElementById("menit").innerText = menit;
+      document.getElementById("detik").innerText = detik;
+
+      // Panggil lagi setiap 1 detik
+      setTimeout(waktu, 1000);
+    }
+  </script>
+</body>
+</html>
